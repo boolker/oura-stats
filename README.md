@@ -61,20 +61,23 @@ Configure the application using environment variables in the `.env` file:
 
 ## Usage
 
-### Running with environment variables from .env file:
+### Running the application:
+
+The application automatically loads configuration from the `.env` file:
 
 ```bash
-# Load environment variables and run
-export $(cat .env | xargs) && ./oura-stats
+./oura-stats
 ```
 
-### Running with Go:
+Or run directly with Go:
 
 ```bash
-export $(cat .env | xargs) && go run main.go
+go run main.go
 ```
 
-### Running with custom parameters:
+### Running with custom parameters (override .env):
+
+You can override .env values by setting environment variables:
 
 ```bash
 OURA_API_TOKEN=your_token \
