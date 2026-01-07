@@ -7,6 +7,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/joho/godotenv"
 	"github.com/yourusername/oura-stats/config"
 	"github.com/yourusername/oura-stats/oura"
 	"github.com/yourusername/oura-stats/storage"
@@ -14,6 +15,11 @@ import (
 
 func main() {
 	log.Println("Starting Oura Stats Fetcher...")
+
+	// Load .env file if it exists
+	if err := godotenv.Load(); err != nil {
+		log.Println("No .env file found, using environment variables")
+	}
 
 	cfg, err := config.Load()
 	if err != nil {
